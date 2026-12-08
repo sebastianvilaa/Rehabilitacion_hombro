@@ -223,7 +223,10 @@
           </div>
           <button class="measurement-entry" data-route="measurements">
             <div>
-              <span class="measurement-entry-kicker">30.10.2026 · Wenchi</span>
+              <span class="measurement-entry-kicker">${(() => {
+                const latest = (DATA.measurements || [])[((DATA.measurements || []).length || 1)-1];
+                return latest ? (latest.dateLabel || latest.date || "") + " · " + latest.measuredBy : "Sin mediciones";
+              })()}</span>
               <strong>Fuerza de rotadores</strong>
               <small>Derecho vs. izquierdo · RE / RI</small>
             </div>
@@ -236,7 +239,7 @@
             <div><h2>Historial</h2><p>Se conserva cuando cambia una rutina.</p></div>
           </div>
           <div class="history-line">
-            <span class="week-chip">TO · ${toWeeks.length} rutina registrada</span>
+            <span class="week-chip">TO · ${toWeeks.length} ${toWeeks.length===1?"rutina registrada":"rutinas registradas"}</span>
             <span class="week-chip">Kine · ${kWeeks.length} rutinas registradas</span>
           </div>
         </section>
@@ -451,13 +454,16 @@
       return;
     }
 
-    const a = latest.analysis;
+    const a = latest.analysis || {};
+    const isDeficit = a.metricMode === "deficit";
+    const dateLabel = latest.dateLabel || latest.date || "";
+
     view.innerHTML = `
       <div class="view measurements-view">
         <section class="measurements-hero">
           <div class="eyebrow">Seguimiento objetivo</div>
           <h1>Mediciones</h1>
-          <p>${latest.label}. Medido por ${latest.measuredBy} el 30/10/2026.</p>
+          <p>${latest.label}. Medido por ${latest.measuredBy} el ${dateLabel}.</p>
         </section>
 
         <section class="measurement-card operated">
@@ -468,8 +474,8 @@
             </div>
           </div>
           <div class="measurement-values">
-            <div><span>Rotación externa</span><strong>${String(latest.operated.externalRotation).replace(".",",")}</strong></div>
-            <div><span>Rotación interna</span><strong>${latest.operated.internalRotation}</strong></div>
+            <div><span>Rotación externa</span><strong>${String(latest.operated.externalRotation).replace(".",",")} N</strong></div>
+            <div><span>Rotación interna</span><strong>${String(latest.operated.internalRotation).replace(".",",")} N</strong></div>
           </div>
         </section>
 
@@ -481,25 +487,37 @@
             </div>
           </div>
           <div class="measurement-values">
-            <div><span>Rotación externa</span><strong>${latest.healthy.externalRotation}</strong></div>
-            <div><span>Rotación interna</span><strong>${latest.healthy.internalRotation}</strong></div>
+            <div><span>Rotación externa</span><strong>${String(latest.healthy.externalRotation).replace(".",",")} N</strong></div>
+            <div><span>Rotación interna</span><strong>${String(latest.healthy.internalRotation).replace(".",",")} N</strong></div>
           </div>
         </section>
 
         <section class="measurement-analysis">
           <div class="eyebrow">Comparación</div>
-          <h2>Lectura de referencia</h2>
+          <h2>${isDeficit ? "Déficit de fuerza" : "Lectura de referencia"}</h2>
           <div class="analysis-grid">
-            <div><span>Simetría RE</span><strong>${a.externalRotationSymmetry}%</strong></div>
-            <div><span>Simetría RI</span><strong>${a.internalRotationSymmetry}%</strong></div>
-            <div><span>RE / RI derecho</span><strong>${a.operatedErIrRatio}%</strong></div>
-            <div><span>RE / RI izquierdo</span><strong>${a.healthyErIrRatio}%</strong></div>
+            ${isDeficit ? `
+              <div><span>Déficit RE</span><strong>${a.externalRotationDeficit}%</strong></div>
+              <div><span>Déficit RI</span><strong>${a.internalRotationDeficit}%</strong></div>
+              <div><span>Simetría RE</span><strong>${a.externalRotationSymmetry}%</strong></div>
+              <div><span>Simetría RI</span><strong>${a.internalRotationSymmetry}%</strong></div>
+            ` : `
+              <div><span>Simetría RE</span><strong>${a.externalRotationSymmetry}%</strong></div>
+              <div><span>Simetría RI</span><strong>${a.internalRotationSymmetry}%</strong></div>
+              <div><span>RE / RI derecho</span><strong>${a.operatedErIrRatio}%</strong></div>
+              <div><span>RE / RI izquierdo</span><strong>${a.healthyErIrRatio}%</strong></div>
+            `}
           </div>
           <div class="measurement-note">
-            <p><b>Objetivo RE/RI del plan:</b> ${a.targetErIrMin}–${a.targetErIrMax}%.</p>
-            <p>La proporción RE/RI está dentro de ese rango en ambos hombros. Frente al lado sano, el derecho está aproximadamente <b>${a.externalRotationDifference}% por debajo en RE</b> y <b>${a.internalRotationDifference}% por debajo en RI</b>.</p>
-            <p><b>Objetivo de fuerza:</b> LSI 90%. Re-test previsto entre semanas postoperatorias 16–18.</p>
-            <p>Tomamos esta medición como referencia del 30/10/2026 para comparar futuras evaluaciones.</p>
+            ${isDeficit ? `
+              <p><b>Objetivo actual:</b> bajar el déficit de RE y RI a menos de ${a.targetDeficitMax}% antes de avanzar hacia el gesto deportivo.</p>
+              <p><b>Evolución:</b> RE pasó de ${a.previousExternalRotationDeficit}% a ${a.externalRotationDeficit}% de déficit; RI pasó de ${a.previousInternalRotationDeficit}% a ${a.internalRotationDeficit}%.</p>
+              <p><b>Próximo control:</b> ${a.retestLabel}.</p>
+            ` : `
+              <p><b>Objetivo RE/RI del plan:</b> ${a.targetErIrMin}–${a.targetErIrMax}%.</p>
+              <p>Frente al lado sano, el derecho está aproximadamente <b>${a.externalRotationDifference}% por debajo en RE</b> y <b>${a.internalRotationDifference}% por debajo en RI</b>.</p>
+              <p><b>Objetivo de fuerza:</b> LSI ${a.targetLsi}%. ${a.retestLabel ? "Re-test: " + a.retestLabel + "." : ""}</p>
+            `}
           </div>
         </section>
 
