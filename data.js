@@ -29,6 +29,33 @@ window.REHAB_DATA = {
         targetLsi: 90,
         retestLabel: "Semanas 16–18"
       }
+    },
+    {
+      date: "2026-12-04",
+      dateLabel: "04/12/2026",
+      label: "Evaluación de fuerza · semanas 15–16",
+      measuredBy: "Wenchi",
+      operated: {
+        side: "Hombro derecho operado",
+        externalRotation: 91,
+        internalRotation: 115
+      },
+      healthy: {
+        side: "Hombro izquierdo sano",
+        externalRotation: 110,
+        internalRotation: 145
+      },
+      analysis: {
+        metricMode: "deficit",
+        externalRotationSymmetry: 82.7,
+        internalRotationSymmetry: 79.3,
+        externalRotationDeficit: 17,
+        internalRotationDeficit: 21,
+        previousExternalRotationDeficit: 28,
+        previousInternalRotationDeficit: 31,
+        targetDeficitMax: 10,
+        retestLabel: "Nuevo control en 4–6 semanas"
+      }
     }
   ],
 
@@ -37,14 +64,14 @@ window.REHAB_DATA = {
       id: "to",
       short: "TO",
       name: "Terapia ocupacional",
-      currentWeek: 11,
+      currentWeek: 12,
       accent: "to",
-      summary: "Movilidad, rotación, control escapular y core. Complementa kinesio y reparte la carga del manguito.",
+      summary: "Movilidad, hombro, control escapular y core. Reparte la carga técnica de Kine.",
       weeks: {
         "11": {
           week: 11,
           routineNumber: 2,
-          status: "vigente",
+          status: "historico",
           actualDate: "2026-11-02",
           dateLabel: "02/11/2026",
           postopLabel: "Postop ~13 semanas",
@@ -115,6 +142,54 @@ window.REHAB_DATA = {
             "Pallof puede repetirse con frecuencia si se mantiene técnico y sin fatiga excesiva.",
             "Si el dolor aumenta al día siguiente, reducir la carga en la próxima sesión."
           ]
+        },
+
+        "12": {
+          week: 12,
+          routineNumber: 3,
+          status: "vigente",
+          actualDate: "2026-12-07",
+          startDate: "2026-12-07",
+          dateLabel: "07/12/2026",
+          postopLabel: "Postop ~16 semanas",
+          title: "Movilidad + hombro + control",
+          intro: "Rutina actual de martes/jueves. Prioriza movilidad y control del hombro, y absorbe ejercicios técnicos de Kine para repartir mejor la carga semanal.",
+          circuits: [
+            {
+              id:"to3-c1",label:"Bloque 01",title:"Movilidad",subtitle:"Recuperar y controlar el rango antes de cargar.",
+              exercises:[
+                {n:"01",name:"Rotación externa con bastón",dose:"2–3 × 10",how:"Parado, usar el brazo sano para guiar suavemente la rotación externa del hombro operado. Llegar al rango cómodo sin forzar."},
+                {n:"02",name:"Mano detrás de la espalda · movilidad",dose:"2–3 × 10",how:"Llevar la mano detrás de la espalda hacia la zona baja de la cintura, como si quisieras rascarte, y ganar recorrido progresivamente sin dolor."},
+                {n:"03",name:"Rotación bilateral 90/90 · tipo saludo",dose:"2–3 × 10",how:"Con ambos codos a la altura de los hombros y flexionados a 90°, rotar los antebrazos de forma controlada llevando las palmas hacia abajo y volviendo."},
+                {n:"04",name:"CARs / círculos amplios de hombro",dose:"2 × 5 por sentido",how:"Hacer círculos lentos y amplios con ambos hombros, usando el mayor recorrido cómodo sin compensar con el tronco."}
+              ]
+            },
+            {
+              id:"to3-c2",label:"Bloque 02",title:"Hombro + escápula",subtitle:"Fuerza técnica y control sin convertir TO en una sesión pesada.",
+              exercises:[
+                {n:"01",name:"Rotación externa acostado de costado",dose:"3 × 12",how:"Codo pegado al cuerpo. Subir controlado y bajar lento, priorizando la calidad de la vuelta."},
+                {n:"02",name:"Remo bajo con banda (low row)",dose:"3 × 12",how:"Banda anclada baja. Llevar los codos hacia la cadera, juntar los omóplatos sin encoger los hombros y volver lento."},
+                {n:"03",name:"Full can",dose:"3 × 10",how:"Elevar los brazos en plano escapular con pulgares arriba, usando carga liviana y controlando todo el recorrido."},
+                {n:"04",name:"Y-T-W en banco boca abajo",dose:"3 × 8 por posición",how:"Elevar los brazos formando Y, T y W, con foco en el control de la escápula y carga liviana."}
+              ]
+            },
+            {
+              id:"to3-c3",label:"Bloque 03",title:"Control + serrato + core",subtitle:"Cerrar la sesión con coordinación, serrato y zona media.",
+              exercises:[
+                {n:"01",name:"Pelota contra la pared · movilidad/control",dose:"8–10 repeticiones",how:"Mover la pelota sobre la pared con recorrido controlado, buscando amplitud y coordinación sin cargar de más."},
+                {n:"02",name:"Serratus reach / alcance de serrato con banda",dose:"3 × 10 por lado",how:"Con banda anclada, alcanzar lejos hacia adelante separando el omóplato de la espalda, sin elevar el hombro."},
+                {n:"03",name:"Press-out con banda",dose:"3 × 12",how:"Con la banda rodeando el tronco a la altura del pecho, empujar ambos brazos hacia adelante y volver con control sin arquear la espalda."},
+                {n:"04",name:"Pallof press",dose:"3 × 10 por lado",how:"Con banda a la altura del pecho, extender los brazos al frente sin dejar que el tronco rote. Pausa breve y volver."}
+              ]
+            }
+          ],
+          rules:[
+            "Prioridad: movilidad y control antes que fatiga.",
+            "La RE acostado, low row y serratus reach se distribuyen acá para descargar los días de Kine.",
+            "Full can queda como trabajo liviano de hombro; no llevarlo al fallo.",
+            "Dolor siempre por debajo de 4/10.",
+            "Si el dolor aumenta al día siguiente, bajar la carga en la próxima sesión."
+          ]
         }
       }
     },
@@ -123,9 +198,9 @@ window.REHAB_DATA = {
       id: "kine",
       short: "Kine",
       name: "Kinesiología",
-      currentWeek: 7,
+      currentWeek: 9,
       accent: "kine",
-      summary: "Fuerza pesada controlada, rotadores, empuje/tracción, escápula y zona media.",
+      summary: "Fuerza, rotadores y pliometría suave. Preparación progresiva para volver al pádel.",
       weeks: {
         "1": {
           week: 1,
@@ -463,7 +538,7 @@ window.REHAB_DATA = {
         "7": {
           week: 7,
           routineNumber: "6_B",
-          status: "vigente",
+          status: "historico",
           actualDate: "2026-11-16",
           startDate: "2026-11-16",
           dateLabel: "16/11/2026",
@@ -514,6 +589,137 @@ window.REHAB_DATA = {
             "Si el dolor aumenta al día siguiente, bajar la carga en la próxima sesión.",
             "Todavía no gesto de pádel, lanzamientos, saque, remate ni pliometría.",
             "Objetivo de fuerza: LSI 90%; re-test previsto entre semanas postoperatorias 16–18."
+          ]
+        },
+
+        "8": {
+          week: 8,
+          routineNumber: 7,
+          status: "historico",
+          actualDate: "2026-12-07",
+          pdfDate: "2026-12-04",
+          startDate: "2026-12-07",
+          dateLabel: "07/12/2026",
+          postopLabel: "Postop ~15–16 semanas",
+          title: "Fuerza + pliometría · original Wenchi",
+          intro: "Rutina original del plan de Wenchi fechado 04/12/2026. Se conserva completa como referencia antes de redistribuir parte del trabajo hacia Terapia Ocupacional.",
+          circuits:[
+            {
+              id:"k7-c1",label:"Bloque 01",title:"Movilidad y activación",subtitle:"Entrada en calor antes de la pliometría y la fuerza.",
+              exercises:[
+                {n:"01",name:"CARs / círculos amplios del hombro",dose:"2 × 5 por sentido · ambos brazos",how:"Círculos lentos, lo más grandes posible sin dolor."},
+                {n:"02",name:"Rotación externa con bastón, acostado",dose:"2 × 10",how:"El brazo sano guía el movimiento. Pausa de 3 segundos al final del recorrido."},
+                {n:"03",name:"Elevación en pared con estiramiento",dose:"3 × 30 s",how:"Deslizar los brazos por la pared hasta sentir una tensión suave, sin dolor."},
+                {n:"04",name:"Plus de serrato en cuadrupedia",dose:"2 × 12",how:"Empujar el piso y separar los omóplatos sin doblar los codos."}
+              ]
+            },
+            {
+              id:"k7-c2",label:"Bloque 02",title:"Pliometría suave",subtitle:"Rebotes livianos, pocos contactos y buena calidad. Siempre debajo de la altura del hombro.",
+              exercises:[
+                {n:"01",name:"Rebote de pelota liviana en pared · dos manos",dose:"3 × 8",how:"Pelota de 1–2 kg a la altura del pecho. Recibir y devolver rápido. Descansar 60–90 segundos entre series."},
+                {n:"02",name:"Rebote en pared a una mano",dose:"3 × 6 por lado",how:"Empezar por el lado sano y seguir con el operado. Pelota de 0,5–1 kg, con el codo por debajo del hombro."},
+                {n:"03",name:"Empuje explosivo en pared",dose:"3 × 8",how:"Hacer una flexión contra la pared, empujar rápido hasta despegar las manos y amortiguar al volver. Ambos brazos juntos."},
+                {n:"04",name:"Lanzamiento lateral desde la cadera",dose:"3 × 6 por lado",how:"De costado a la pared, generar el impulso desde piernas y tronco. Sumarlo cuando los anteriores salen sin dolor."}
+              ]
+            },
+            {
+              id:"k7-c3",label:"Bloque 03",title:"Fuerza de rotadores",subtitle:"Bajada lenta de 3 segundos y dolor hasta 4/10.",
+              exercises:[
+                {n:"01",name:"Rotación externa con banda · codo pegado",dose:"4 × 10 por lado",how:"Codo apoyado sobre una toalla enrollada. Subir en 1 segundo y bajar en 3."},
+                {n:"02",name:"Rotación externa acostado de lado con mancuerna",dose:"3 × 12 por lado",how:"Subir en 2 segundos y bajar en 3. Aumentar peso solo si todas las repeticiones salen sin dolor."},
+                {n:"03",name:"Rotación interna con banda · codo pegado",dose:"4 × 10 por lado",how:"Subir en 1 segundo y bajar en 3. Es la rotación que más fuerza tiene que ganar todavía."},
+                {n:"04",name:"Rotación externa con banda · brazo a 45°",dose:"3 × 8 por lado",how:"Brazo separado 45° del cuerpo en el plano escapular. Hacerla solo si la RE con codo pegado sale sin dolor."}
+              ]
+            },
+            {
+              id:"k7-c4",label:"Bloque 04",title:"Empuje y tracción",subtitle:"Cargas más pesadas y controladas, con rango que se amplía de a poco.",
+              exercises:[
+                {n:"01",name:"Press de pecho con mancuernas",dose:"4 × 6–8",how:"Ambos brazos a la vez. Bajar en 3 segundos hasta que el codo llegue a la altura del torso, sin pasarse."},
+                {n:"02",name:"Remo con mancuerna apoyado en banco",dose:"4 × 8 por lado",how:"Espalda firme y codo hacia la cadera. Pausa de 1 segundo arriba y bajada de 3."},
+                {n:"03",name:"Pullover controlado",dose:"3 × 8–10",how:"Peso liviano y rango cómodo que se amplía de a poco. Bajada de 3 segundos."},
+                {n:"04",name:"Remo bajo con banda",dose:"3 × 12",how:"Banda a la altura de la cintura. Juntar los omóplatos sin encoger los hombros y volver lento."}
+              ]
+            },
+            {
+              id:"k7-c5",label:"Bloque 05",title:"Escápula, brazo y tronco",subtitle:"Estabilidad del omóplato, bíceps y tronco con ambos lados.",
+              exercises:[
+                {n:"01",name:"Alcance de serrato con banda anclada",dose:"3 × 10 por lado",how:"Estirar el brazo hacia adelante separando el omóplato de la espalda, sin elevar el hombro."},
+                {n:"02",name:"Curl martillo con pausa",dose:"3 × 8",how:"Subir hasta 90° de codo, mantener 5 segundos y bajar en 3. Ambos brazos."},
+                {n:"03",name:"Caminata con carga a una mano · maleta",dose:"3 × 20 m por lado",how:"Mancuerna o kettlebell pesado de un solo lado. Caminar derecho, sin inclinar el tronco ni subir el hombro."},
+                {n:"04",name:"Pallof press",dose:"3 × 10 por lado",how:"Banda a la altura del pecho. Extender los brazos al frente sin dejar que el tronco gire. Pausa de 2 segundos."}
+              ]
+            }
+          ],
+          rules:[
+            "Rutina original de Wenchi; se conserva completa como referencia.",
+            "Pliometría siempre antes de la fuerza, con pocos contactos y buena calidad.",
+            "Evitar gesto de pádel por encima de la cabeza, pelotas pesadas y lanzamientos overhead.",
+            "Pullover con peso liviano y rango cómodo.",
+            "Dolor siempre por debajo de 4/10; por encima de 5/10 durante el ejercicio, frenar."
+          ]
+        },
+
+        "9": {
+          week: 9,
+          routineNumber: "7_B",
+          status: "vigente",
+          actualDate: "2026-12-07",
+          startDate: "2026-12-07",
+          pdfDate: "2026-12-04",
+          dateLabel: "07/12/2026",
+          postopLabel: "Postop ~15–16 semanas",
+          title: "Fuerza + pliometría · distribuida",
+          intro: "Versión 7_B: conserva la pliometría y la fuerza principal del plan nuevo, pero redistribuye ejercicios técnicos hacia TO para que la sesión sea realizable sin perder calidad.",
+          circuits:[
+            {
+              id:"k7b-c1",label:"Bloque 01",title:"Movilidad + activación",subtitle:"Entrada en calor antes de la pliometría.",
+              exercises:[
+                {n:"01",name:"CARs / círculos amplios de hombro",dose:"2 × 5 por sentido",how:"Círculos lentos y amplios con ambos brazos, usando el mayor rango cómodo sin dolor."},
+                {n:"02",name:"Rotación externa con bastón",dose:"2 × 10",how:"Parado, usar el brazo sano para guiar suavemente la rotación externa y hacer una pausa breve al final del recorrido.",note:"Ejecución real indicada el 07/12: parado. El PDF original dice acostado."},
+                {n:"03",name:"Elevación en pared + estiramiento",dose:"3 × 30 s",how:"Deslizar los brazos por la pared hasta sentir una tensión suave, sin dolor. Es la progresión del trabajo que antes hacías en marco de puerta."},
+                {n:"04",name:"Plus de serrato en cuadrupedia",dose:"2 × 12",how:"Empujar el piso y separar los omóplatos sin doblar los codos."}
+              ]
+            },
+            {
+              id:"k7b-c2",label:"Bloque 02",title:"Pliometría suave",subtitle:"Bloque completo del plan nuevo. Hacerlo antes de la fuerza.",
+              exercises:[
+                {n:"01",name:"Rebote de pelota liviana en pared · dos manos",dose:"3 × 8",how:"Pelota de 1–2 kg a la altura del pecho. Recibir y devolver rápido. Descanso de 60–90 segundos."},
+                {n:"02",name:"Rebote en pared a una mano",dose:"3 × 6 por lado",how:"Pelota de 0,5–1 kg, codo por debajo del hombro. Empezar por el lado sano y seguir con el operado."},
+                {n:"03",name:"Empuje explosivo en pared",dose:"3 × 8",how:"Empujar rápido hasta despegar las manos de la pared y amortiguar al volver."},
+                {n:"04",name:"Lanzamiento lateral desde la cadera",dose:"3 × 6 por lado",how:"De costado a la pared, generar el impulso desde piernas y tronco, siempre por debajo de la altura del hombro."}
+              ]
+            },
+            {
+              id:"k7b-c3",label:"Bloque 03",title:"Rotadores",subtitle:"Trabajo específico antes del bloque pesado.",
+              exercises:[
+                {n:"01",name:"Rotación externa + interna con codo pegado",dose:"4 × 10 de cada una",how:"Con el codo apoyado sobre una toalla, hacer primero una dirección y luego la otra. Subir controlado y volver en 3 segundos.",note:"Se agrupan RE + RI como una sola estación para simplificar la sesión."},
+                {n:"02",name:"Rotación externa con banda · brazo a 45°",dose:"3 × 8 por lado",how:"Brazo separado 45° del cuerpo, en plano escapular. Hacerla solo si la rotación con codo pegado sale sin dolor."}
+              ]
+            },
+            {
+              id:"k7b-c4",label:"Bloque 04",title:"Fuerza en banco",subtitle:"Los cuatro ejercicios juntos para resolver el bloque en la misma estación.",
+              exercises:[
+                {n:"01",name:"Press de pecho con mancuernas",dose:"4 × 6–8",how:"Ambos brazos a la vez. Bajar en 3 segundos hasta la altura del torso y subir con control."},
+                {n:"02",name:"Remo con mancuerna apoyado en banco",dose:"4 × 8 por lado",how:"Espalda firme, codo hacia la cadera, pausa de 1 segundo arriba y bajada lenta."},
+                {n:"03",name:"Pullover controlado",dose:"3 × 8–10",how:"Peso liviano y rango cómodo que se amplía de a poco. Bajar en 3 segundos."},
+                {n:"04",name:"Curl martillo con pausa",dose:"3 × 8",how:"Subir hasta 90° de codo, mantener 5 segundos y bajar en 3. Ambos brazos."}
+              ]
+            },
+            {
+              id:"k7b-c5",label:"Bloque 05",title:"Core + estabilidad",subtitle:"Cierre corto de la sesión.",
+              exercises:[
+                {n:"01",name:"Caminata con carga a una mano · maleta",dose:"3 × 20 m por lado",how:"Caminar derecho con una carga pesada de un solo lado, sin inclinar el tronco ni subir el hombro."},
+                {n:"02",name:"Pallof press",dose:"3 × 10 por lado",how:"Extender los brazos al frente sin dejar que el tronco rote. Pausa de 2 segundos y volver."}
+              ]
+            }
+          ],
+          rules:[
+            "La Rutina 7 original de Wenchi queda guardada en el historial.",
+            "RE acostado, low row y serratus reach se hacen en TO para repartir la carga semanal.",
+            "Pliometría siempre antes de la fuerza y por debajo de la altura del hombro.",
+            "Pullover liviano y con rango cómodo; no buscar rango completo ni peso alto de entrada.",
+            "Dolor siempre por debajo de 4/10; si aumenta al día siguiente, bajar la carga en la próxima sesión.",
+            "Todavía evitar remate, saque y lanzamientos por encima del hombro."
           ]
         }
       }
