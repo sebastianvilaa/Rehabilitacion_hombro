@@ -726,3 +726,393 @@ window.REHAB_DATA = {
     }
   }
 };
+
+// Actualización de rutinas · 29/12/2026. Se mantienen todas las entradas y sus claves históricas.
+{
+  const { kine, to } = window.REHAB_DATA.modes;
+  kine.weeks["9"].status = "historico";
+  to.weeks["12"].status = "historico";
+  kine.weeks["10"] = {
+  "week": 10,
+  "routineNumber": "8_A",
+  "status": "vigente",
+  "actualDate": "2026-12-29",
+  "startDate": "2026-12-29",
+  "dateLabel": "29/12/2026",
+  "postopLabel": "Postop ~19–20 semanas",
+  "title": "Empuje y tracción",
+  "intro": "Sesión A basada en el plan del 22/12. Incluye el curl martillo como complemento pendiente de validación.",
+  "circuits": [
+    {
+      "id": "k8a-c1",
+      "label": "Bloque 01",
+      "title": "Activación y pliometría",
+      "subtitle": "Común a A y B.",
+      "exercises": [
+        {
+          "n": "01",
+          "name": "CARs / círculos amplios de hombro",
+          "dose": "2 × 5 por sentido, ambos brazos",
+          "how": "Círculos lentos, amplios dentro del rango cómodo, sin dolor."
+        },
+        {
+          "n": "02",
+          "name": "Rebote de pelota en pared a una mano",
+          "dose": "3 × 6 por lado",
+          "how": "Pelota de 0,5–1 kg y codo por debajo del hombro. Descansar 60–90 segundos entre series."
+        },
+        {
+          "n": "03",
+          "name": "Lanzamiento lateral desde la cadera",
+          "dose": "3 × 8 por lado",
+          "how": "De costado a la pared, generar el impulso desde piernas y tronco, con pelota liviana."
+        },
+        {
+          "n": "04",
+          "name": "Gestos de pádel · volea, revés y globo de revés",
+          "dose": "2 × 10 en seco + 3 × 8 con banda liviana",
+          "how": "Primero gesto con paleta en seco, después banda liviana. Frenar el retorno de la banda. Todo por debajo del hombro."
+        }
+      ]
+    },
+    {
+      "id": "k8a-c2",
+      "label": "Bloque 02",
+      "title": "Fuerza de rotadores",
+      "subtitle": "Común a A y B.",
+      "exercises": [
+        {
+          "n": "01",
+          "name": "Rotación interna con banda · codo pegado",
+          "dose": "3 × 10 por lado",
+          "how": "Subir en 1 segundo y volver en 3 segundos. Mantener el codo al costado."
+        },
+        {
+          "n": "02",
+          "name": "Rotación externa a 90° con banda",
+          "dose": "3 × 8 por lado",
+          "how": "Hombro y codo a 90°, con banda liviana. Subir en 1 segundo y volver en 4–5 segundos, con rango progresivo.",
+          "note": "Requiere el visto bueno del Dr. Pazos según el plan original."
+        },
+        {
+          "n": "03",
+          "name": "Elevación en plano escapular con mancuerna",
+          "dose": "3 × 10",
+          "how": "Brazos unos 30° hacia adelante, palmas hacia adentro. Elevar hasta el hombro y bajar en 3 segundos."
+        },
+        {
+          "n": "04",
+          "name": "Rotación interna con banda · brazo a 45°",
+          "dose": "3 × 8 por lado",
+          "how": "Brazo separado 45° en el plano escapular. Solo si la RI con codo pegado sale sin dolor."
+        }
+      ]
+    },
+    {
+      "id": "k8a-c3",
+      "label": "Bloque 03",
+      "title": "Fuerza en banco",
+      "subtitle": "Fuerza progresiva y controlada.",
+      "exercises": [
+        {
+          "n": "01",
+          "name": "Press de pecho alternado con mancuernas",
+          "dose": "4 × 6–8 por lado",
+          "how": "Empezar con las dos mancuernas arriba. Bajar una en 3 segundos mientras la otra queda arriba. Alternar. Menos peso que el press bilateral."
+        },
+        {
+          "n": "02",
+          "name": "Press inclinado alternado con mancuernas",
+          "dose": "3 × 8 por lado",
+          "how": "Banco a 30°, no más. Bajar una mancuerna en 3 segundos mientras la otra queda arriba."
+        },
+        {
+          "n": "03",
+          "name": "Remo con mancuerna apoyado en banco",
+          "dose": "4 × 8 por lado",
+          "how": "Espalda firme, codo hacia la cadera. Pausa de 1 segundo arriba y bajada de 3."
+        },
+        {
+          "n": "04",
+          "name": "Pullover controlado",
+          "dose": "3 × 8–10",
+          "how": "Peso liviano, rango cómodo y bajada de 3 segundos. No buscar rango completo ni peso alto.",
+          "note": "Requiere el visto bueno del Dr. Pazos según el plan original."
+        },
+        {
+          "n": "05",
+          "name": "Curl martillo con pausa",
+          "dose": "3 × 8 · si se valida",
+          "how": "Subir hasta 90° de codo, sostener 5 segundos y bajar en 3. Mantener técnica y peso controlado.",
+          "note": "Recuperado de la rutina anterior. Incorporación acordada como propuesta, pendiente de confirmación de Wenchi; no aumentar la carga."
+        }
+      ]
+    }
+  ],
+  "rules": [
+    "Alternar A y B en cada sesión de kinesio: lunes, miércoles y viernes. Ciclo A–B–A / B–A–B.",
+    "Pliometría y rotadores en ambas sesiones. Gestos por debajo del hombro; sin bandeja, víbora, remate ni saque hasta nuevo aviso.",
+    "Trabajar por debajo de 4/10. Frenar ante dolor mayor a 4/10, pinchazo o chasquido. Si aumenta el dolor al día siguiente, reducir la carga.",
+    "Rotación externa a 90°, pullover y landmine requieren visto bueno de Pazos. Progresar un solo parámetro por semana."
+  ],
+  "pdfDate": "2026-12-22"
+};
+  kine.weeks["11"] = {
+  "week": 11,
+  "routineNumber": "8_B",
+  "status": "vigente",
+  "actualDate": "2026-12-29",
+  "startDate": "2026-12-29",
+  "dateLabel": "29/12/2026",
+  "postopLabel": "Postop ~19–20 semanas",
+  "title": "Escápula, brazo y tronco",
+  "intro": "Sesión B del plan del 22/12. Alternar con A, manteniendo los bloques comunes.",
+  "circuits": [
+    {
+      "id": "k8b-c1",
+      "label": "Bloque 01",
+      "title": "Activación y pliometría",
+      "subtitle": "Común a A y B.",
+      "exercises": [
+        {
+          "n": "01",
+          "name": "CARs / círculos amplios de hombro",
+          "dose": "2 × 5 por sentido, ambos brazos",
+          "how": "Círculos lentos, amplios dentro del rango cómodo, sin dolor."
+        },
+        {
+          "n": "02",
+          "name": "Rebote de pelota en pared a una mano",
+          "dose": "3 × 6 por lado",
+          "how": "Pelota de 0,5–1 kg y codo por debajo del hombro. Descansar 60–90 segundos entre series."
+        },
+        {
+          "n": "03",
+          "name": "Lanzamiento lateral desde la cadera",
+          "dose": "3 × 8 por lado",
+          "how": "De costado a la pared, generar el impulso desde piernas y tronco, con pelota liviana."
+        },
+        {
+          "n": "04",
+          "name": "Gestos de pádel · volea, revés y globo de revés",
+          "dose": "2 × 10 en seco + 3 × 8 con banda liviana",
+          "how": "Primero gesto con paleta en seco, después banda liviana. Frenar el retorno de la banda. Todo por debajo del hombro."
+        }
+      ]
+    },
+    {
+      "id": "k8b-c2",
+      "label": "Bloque 02",
+      "title": "Fuerza de rotadores",
+      "subtitle": "Común a A y B.",
+      "exercises": [
+        {
+          "n": "01",
+          "name": "Rotación interna con banda · codo pegado",
+          "dose": "3 × 10 por lado",
+          "how": "Subir en 1 segundo y volver en 3 segundos. Mantener el codo al costado."
+        },
+        {
+          "n": "02",
+          "name": "Rotación externa a 90° con banda",
+          "dose": "3 × 8 por lado",
+          "how": "Hombro y codo a 90°, con banda liviana. Subir en 1 segundo y volver en 4–5 segundos, con rango progresivo.",
+          "note": "Requiere el visto bueno del Dr. Pazos según el plan original."
+        },
+        {
+          "n": "03",
+          "name": "Elevación en plano escapular con mancuerna",
+          "dose": "3 × 10",
+          "how": "Brazos unos 30° hacia adelante, palmas hacia adentro. Elevar hasta el hombro y bajar en 3 segundos."
+        },
+        {
+          "n": "04",
+          "name": "Rotación interna con banda · brazo a 45°",
+          "dose": "3 × 8 por lado",
+          "how": "Brazo separado 45° en el plano escapular. Solo si la RI con codo pegado sale sin dolor."
+        }
+      ]
+    },
+    {
+      "id": "k8b-c3",
+      "label": "Bloque 03",
+      "title": "Escápula y tronco",
+      "subtitle": "Alcance, empuje, rotación y estabilidad.",
+      "exercises": [
+        {
+          "n": "01",
+          "name": "Serratus reach / alcance de serrato con banda",
+          "dose": "3 × 10 por lado",
+          "how": "Con banda anclada, alcanzar hacia adelante separando el omóplato de la espalda sin elevar el hombro."
+        },
+        {
+          "n": "02",
+          "name": "Press landmine unilateral",
+          "dose": "3 × 8 por lado",
+          "how": "Barra anclada en el piso. Empujar arriba y adelante sin bloquear arriba. Bajar en 3 segundos.",
+          "note": "Requiere el visto bueno del Dr. Pazos según el plan original."
+        },
+        {
+          "n": "03",
+          "name": "Leñador ascendente y descendente con banda",
+          "dose": "3 × 10 por lado",
+          "how": "Diagonales entre cadera y hombro contrario, con brazos casi estirados. Impulso desde tronco y piernas; no pasar la altura del hombro."
+        },
+        {
+          "n": "04",
+          "name": "Suitcase carry · caminata con carga",
+          "dose": "3 × 20 m por lado",
+          "how": "Caminar con carga de un solo lado, tronco recto, sin inclinarse ni elevar el hombro."
+        }
+      ]
+    },
+    {
+      "id": "k8b-c4",
+      "label": "Bloque 04",
+      "title": "Antebrazo y muñeca",
+      "subtitle": "Control del brazo y la muñeca.",
+      "exercises": [
+        {
+          "n": "01",
+          "name": "Supinación y pronación con banda",
+          "dose": "3 × 10 por lado",
+          "how": "Antebrazo apoyado. Girar la palma hacia arriba y hacia abajo venciendo la banda. Volver en 4 segundos; codo y muñeca controlados."
+        },
+        {
+          "n": "02",
+          "name": "Extensores y flexores de muñeca con mancuerna",
+          "dose": "3 × 12 por lado",
+          "how": "Antebrazo apoyado, muñeca libre. Primero palma hacia abajo y luego hacia arriba. Subir en 1 segundo y bajar en 4. Peso liviano."
+        }
+      ]
+    }
+  ],
+  "rules": [
+    "Alternar A y B en cada sesión de kinesio: lunes, miércoles y viernes. Ciclo A–B–A / B–A–B.",
+    "Pliometría y rotadores en ambas sesiones. Gestos por debajo del hombro; sin bandeja, víbora, remate ni saque hasta nuevo aviso.",
+    "Trabajar por debajo de 4/10. Frenar ante dolor mayor a 4/10, pinchazo o chasquido. Si aumenta el dolor al día siguiente, reducir la carga.",
+    "Rotación externa a 90°, pullover y landmine requieren visto bueno de Pazos. Progresar un solo parámetro por semana."
+  ],
+  "pdfDate": "2026-12-22"
+};
+  to.weeks["13"] = {
+  "week": 13,
+  "routineNumber": 4,
+  "status": "vigente",
+  "actualDate": "2026-12-29",
+  "startDate": "2027-01-05",
+  "dateLabel": "29/12/2026",
+  "postopLabel": "Postop ~19–20 semanas",
+  "title": "Movilidad + control + core",
+  "intro": "Propuesta acordada para TO una vez por semana (martes) desde el 05/01/2027. Prioridad a movilidad y control; validar los cambios con la terapista.",
+  "circuits": [
+    {
+      "id": "to4-c1",
+      "label": "Bloque 01",
+      "title": "Movilidad articular",
+      "subtitle": "Recuperar amplitud progresiva, sin forzar.",
+      "exercises": [
+        {
+          "n": "01",
+          "name": "Rotación externa con bastón · tres variantes",
+          "dose": "2–3 × 10, según pauta de TO",
+          "how": "Parado, usar el brazo sano para guiar la rotación externa. Retomar las tres posiciones ya indicadas (45°, 60° y 90°) solo en rango cómodo."
+        },
+        {
+          "n": "02",
+          "name": "Mano detrás de la espalda · rascar cintura",
+          "dose": "2–3 × 10",
+          "how": "Llevar la mano hacia la zona baja de la cintura buscando recorrido progresivo, sin dolor."
+        },
+        {
+          "n": "03",
+          "name": "Rotación bilateral a 90° · tipo saludo",
+          "dose": "2–3 × 10",
+          "how": "Codos a la altura del hombro y flexionados. Girar los antebrazos con control, sin resistencia."
+        },
+        {
+          "n": "04",
+          "name": "CARs de hombro",
+          "dose": "2 × 5 por sentido",
+          "how": "Círculos lentos con ambos hombros, sin compensar con el tronco."
+        }
+      ]
+    },
+    {
+      "id": "to4-c2",
+      "label": "Bloque 02",
+      "title": "Amplitud y control",
+      "subtitle": "Movilidad activa, torácica y escapular.",
+      "exercises": [
+        {
+          "n": "01",
+          "name": "Elevación en pared y estiramiento",
+          "dose": "3 × 30 s",
+          "how": "Deslizar los brazos por la pared hasta una tensión suave y cómoda, sin dolor."
+        },
+        {
+          "n": "02",
+          "name": "Pelota contra la pared · movilidad/control",
+          "dose": "8–10 repeticiones",
+          "how": "Mover la pelota sobre la pared con recorrido controlado, buscando amplitud sin cargar de más."
+        },
+        {
+          "n": "03",
+          "name": "Rotación torácica",
+          "dose": "8–10 por lado",
+          "how": "Rotar suavemente el tronco hacia ambos lados, con los brazos en una posición cómoda."
+        },
+        {
+          "n": "04",
+          "name": "Y-T-W acostado en banco",
+          "dose": "3 × 8 por posición",
+          "how": "Boca abajo, formar Y, T y W con control y carga liviana."
+        }
+      ]
+    },
+    {
+      "id": "to4-c3",
+      "label": "Bloque 03",
+      "title": "Fuerza técnica y core",
+      "subtitle": "Calidad de movimiento antes que fatiga.",
+      "exercises": [
+        {
+          "n": "01",
+          "name": "Rotación externa acostado de costado",
+          "dose": "3 × 12",
+          "how": "Codo pegado al cuerpo; abrir el antebrazo y controlar el retorno. Usar el peso previamente tolerado, sin aumentarlo."
+        },
+        {
+          "n": "02",
+          "name": "Plus de serrato en cuadrupedia",
+          "dose": "2 × 12",
+          "how": "Empujar suavemente el piso y separar los omóplatos sin doblar los codos."
+        },
+        {
+          "n": "03",
+          "name": "Press-out con banda",
+          "dose": "3 × 12",
+          "how": "Con banda rodeando el tronco a la altura del pecho, empujar al frente y volver con control sin arquear la espalda."
+        },
+        {
+          "n": "04",
+          "name": "Pallof press",
+          "dose": "3 × 10 por lado",
+          "how": "Extender brazos al frente con la banda sin permitir que el tronco rote. Pausa breve y volver."
+        }
+      ]
+    }
+  ],
+  "rules": [
+    "TO los martes desde el 05/01/2027.",
+    "Prioridad: movilidad y control, sin acumular fatiga antes de la próxima kinesio.",
+    "Mantener cargas ya toleradas; validar cambios y dosis con la terapista.",
+    "Dolor por debajo de 4/10. Si aparece dolor al día siguiente, reducir la carga de la próxima sesión."
+  ]
+};
+  kine.currentWeek = 10;
+  kine.currentWeeks = [10, 11];
+  to.currentWeek = 13;
+  kine.summary = "Alternar A y B · lunes, miércoles y viernes. A–B–A / B–A–B.";
+  to.summary = "Martes · movilidad, amplitud, control escapular y core (desde el 05/01).";
+}
