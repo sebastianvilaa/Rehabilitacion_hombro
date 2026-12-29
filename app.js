@@ -208,13 +208,22 @@
               <p>${DATA.modes.to.summary}</p>
               <span class="mode-arrow">→</span>
             </button>
-            <button class="mode-card kine" data-mode="kine">
+            ${currentWeeks(DATA.modes.kine).length > 1 ? currentWeeks(DATA.modes.kine).map(w=>{
+              const item = DATA.modes.kine.weeks[String(w)];
+              return `<button class="mode-card kine" data-route="kine/w${w}">
+                <span class="mode-kicker">Kinesiología · ${routineLabel(item)}</span>
+                <h3>${item.title}</h3>
+                <p>${item.circuits.reduce((n,c)=>n+c.exercises.length,0)} ejercicios · Alternar A y B</p>
+                <span class="mode-arrow">→</span>
+              </button>`;
+            }).join("") : `<button class="mode-card kine" data-mode="kine">
               <span class="mode-kicker">Violeta · fuerza</span>
               <h3>Kinesiología</h3>
               <p>${DATA.modes.kine.summary}</p>
               <span class="mode-arrow">→</span>
-            </button>
+            </button>`}
           </div>
+          ${currentWeeks(DATA.modes.kine).length > 1 ? `<div class="history-line"><span class="week-chip">Lun · Mié · Vie: A–B–A / B–A–B</span><span class="week-chip">TO · Martes desde el 05/01</span></div>` : ""}
         </section>
 
         <section class="section">
@@ -250,6 +259,10 @@
     return data?.routineNumber ? "Rutina " + data.routineNumber : "Semana " + data?.week;
   }
 
+  function currentWeeks(mode){
+    return (mode.currentWeeks || [mode.currentWeek]).map(Number).filter(w=>mode.weeks[String(w)]);
+  }
+
   function modeView(modeId, requestedWeek){
     const mode = DATA.modes[modeId];
     if(!mode){ homeView(); return; }
@@ -260,7 +273,9 @@
     const weekNum = requestedWeek && mode.weeks[String(requestedWeek)] ? Number(requestedWeek) : defaultWeekNum;
     const data = mode.weeks[String(weekNum)];
     const accent = mode.accent;
-    const statusLabel = weekNum === defaultWeekNum ? "RUTINA VIGENTE" : "HISTÓRICO";
+    const activeWeeks = currentWeeks(mode);
+    const isCurrent = activeWeeks.includes(weekNum);
+    const statusLabel = isCurrent ? "RUTINA VIGENTE" : "HISTÓRICO";
 
     view.innerHTML = `
       <div class="view">
@@ -274,19 +289,24 @@
           </div>
         </section>
 
-        ${weekNum !== defaultWeekNum ? `
+        ${!isCurrent ? `
           <div class="history-alert" style="--accent:var(--${accent})">
-            <div><strong>Estás viendo una rutina anterior.</strong><span>La vigente es ${routineLabel(mode.weeks[String(defaultWeekNum)])}.</span></div>
+            <div><strong>Estás viendo una rutina anterior.</strong><span>La vigente es ${activeWeeks.map(w=>routineLabel(mode.weeks[String(w)])).join(" / ")}.</span></div>
             <button data-go-current="${modeId}">Ir a la vigente</button>
           </div>` : ""}
 
+        ${modeId === "kine" && activeWeeks.length > 1 ? `
+          <div class="week-select" style="--accent:var(--${accent})">
+            ${activeWeeks.map(w=>`<button class="${w===weekNum?"active":""} current-week" data-week="${w}" data-mode-id="${modeId}">${routineLabel(mode.weeks[String(w)])} · vigente</button>`).join("")}
+          </div>
+        ` : ""}
         ${modeId === "kine" ? `
           <div class="routine-select-wrap" style="--accent:var(--${accent})">
             <label for="routine-select">Historial de rutinas</label>
             <select id="routine-select" data-routine-select data-mode-id="${modeId}">
               ${weeks.map(w=>{
                 const item = mode.weeks[String(w)];
-                return `<option value="${w}" ${w===weekNum?"selected":""}>Rutina ${item.routineNumber} · ${item.dateLabel}${w===defaultWeekNum?" · actual":""}</option>`;
+                return `<option value="${w}" ${w===weekNum?"selected":""}>Rutina ${item.routineNumber} · ${item.dateLabel}${activeWeeks.includes(w)?" · actual":""}</option>`;
               }).join("")}
             </select>
           </div>
@@ -716,7 +736,7 @@
     const week = w && /^w\d+$/.test(w) ? Number(w.slice(1)) : null;
     const mode = DATA.modes[modeId];
 
-    if(firstRender && IS_STANDALONE && mode && week && mode.currentWeek && week !== Number(mode.currentWeek)){
+    if(firstRender && IS_STANDALONE && mode && week && mode.currentWeek && !currentWeeks(mode).includes(week)){
       firstRender=false;
       location.replace("#"+modeId);
       return;
